@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Vehicle Rental System - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+```
+<div class="container">
+
+    <h2>Login</h2>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+    function login() {
+
+        const user = {
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+        };
+
+        fetch("http://localhost:8080/users/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(user)
+        })
+        .then(response => response.text())
+        .then(data => {
+
+            document.getElementById("result").innerText = data;
+
+            if (data.includes("Login Successful")) {
+
+                if (data.includes("ADMIN")) {
+
+                    setTimeout(() => {
+                        window.location.href = "rentals.html";
+                    }, 1000);
+
+                } else {
+
+                    setTimeout(() => {
+                        window.location.href = "vehicles.html";
+                    }, 1000);
+
+                }
+            }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    }
+</script>
+```
+
+</body>
+</html>

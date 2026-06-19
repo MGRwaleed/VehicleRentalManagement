@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Vehicle Rental System - Vehicles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+```
+<div class="container">
+
+    <h2>Available Vehicles</h2>
+
+    <button onclick="loadVehicles()">Load Vehicles</button>
+
+    <div id="vehicles"></div>
+
+    <hr>
+
+    <h3>Add New Vehicle</h3>
+
+    <form id="addVehicleForm">
+        <input type="text" id="vehicleName" placeholder="Vehicle Name" required>
+
+        <input type="text" id="vehicleType" placeholder="Vehicle Type (e.g. Car, Bike)" required>
+
+        <input type="text" id="registrationNumber" placeholder="Registration Number" required>
+
+        <input type="number" id="rentPerDay" placeholder="Rent Per Day" required>
+
+        <select id="status">
+            <option value="AVAILABLE">Available</option>
+            <option value="RENTED">Rented</option>
+            <option value="MAINTENANCE">Maintenance</option>
+        </select>
+
+        <button type="button" onclick="addVehicle()">Add Vehicle</button>
+    </form>
+
+</div>
+
+<script>
+    function loadVehicles() {
+        fetch("http://localhost:8080/vehicles/all")
+        .then(response => response.json())
+        .then(data => {
+
+            let output = "";
+
+            data.forEach(vehicle => {
+                output += `
+                    <div class="card">
+                        <p><b>ID:</b> ${vehicle.id}</p>
+                        <p><b>Name:</b> ${vehicle.vehicleName}</p>
+                        <p><b>Type:</b> ${vehicle.vehicleType}</p>
+                        <p><b>Registration No:</b> ${vehicle.registrationNumber}</p>
+                        <p><b>Rent/Day:</b> ₹${vehicle.rentPerDay}</p>
+                        <p><b>Status:</b> ${vehicle.status}</p>
+                    </div>
+                `;
+            });
+
+            document.getElementById("vehicles").innerHTML = output;
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    }
+
+    function addVehicle() {
+        const newVehicle = {
+            vehicleName: document.getElementById("vehicleName").value,
+            vehicleType: document.getElementById("vehicleType").value,
+            registrationNumber: document.getElementById("registrationNumber").value,
+            rentPerDay: document.getElementById("rentPerDay").value,
+            status: document.getElementById("status").value
+        };
+
+        fetch("http://localhost:8080/vehicles/add", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newVehicle)
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert("Vehicle added successfully!");
+            loadVehicles();
+            document.getElementById("addVehicleForm").reset();
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    }
+</script>
+```
+
+</body>
+</html>

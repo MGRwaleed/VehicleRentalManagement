@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Vehicle Rental System - Rentals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+```
+<div class="container">
+
+    <h2>All Rentals</h2>
+    <button onclick="location.href='vehicles.html'">
+    Manage Vehicles
+</button>
+
+    <button onclick="loadRentals()">Load Rentals</button>
+
+    <div id="rentals"></div>
+
+</div>
+
+<script>
+    function loadRentals() {
+
+        fetch("http://localhost:8080/rentals/all")
+        .then(response => response.json())
+        .then(data => {
+
+            let output = "";
+
+            data.forEach(rental => {
+
+                output += `
+                    <div class="card">
+                        <p><b>Rental ID:</b> ${rental.id}</p>
+                        <p><b>User:</b> ${rental.user.name}</p>
+                        <p><b>Vehicle:</b> ${rental.vehicle.vehicleName}</p>
+                        <p><b>Start Date:</b> ${rental.startDate}</p>
+                        <p><b>End Date:</b> ${rental.endDate}</p>
+                        <p><b>Total Amount:</b> ₹${rental.totalAmount}</p>
+                        <p><b>Status:</b> ${rental.status}</p>
+                    </div>
+                `;
+            });
+
+            document.getElementById("rentals").innerHTML = output;
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    }
+</script>
+```
+
+</body>
+</html>
